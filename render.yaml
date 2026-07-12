@@ -5,8 +5,7 @@ services:
     region: singapore
     plan: free
     buildCommand: pip install .
-    preDeployCommand: gwi init-db
-    startCommand: uvicorn guwenguanzhi.api.app:app --host 0.0.0.0 --port $PORT
+    startCommand: sh -c 'gwi init-db && uvicorn guwenguanzhi.api.app:app --host 0.0.0.0 --port $PORT'
     healthCheckPath: /health
     autoDeployTrigger: checksPass
     envVars:

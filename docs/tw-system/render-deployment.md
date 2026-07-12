@@ -21,6 +21,9 @@ Both default to free plans so applying the Blueprint does not intentionally crea
 5. Generate a market brief from the dashboard and verify it remains available through the latest
    endpoint after a web-service restart.
 
+The free web service initializes its schema in `startCommand` before starting Uvicorn because
+Render does not support `preDeployCommand` on the free tier.
+
 ## Optional paid schedule
 
 After explicitly approving Render's Cron Job charge, create a Python Cron Job from the same branch:
