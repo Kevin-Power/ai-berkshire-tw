@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: guwenguanzhi-web
+    runtime: python
+    region: singapore
+    plan: free
+    buildCommand: pip install .
+    startCommand: sh -c 'gwi init-db && uvicorn guwenguanzhi.api.app:app --host 0.0.0.0 --port $PORT'
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: GWI_ENVIRONMENT
+        value: production
+      - key: GWI_DATA_PROVIDER
+        value: official
+      - key: GWI_TRADING_ENABLED
+        value: "false"
+      - key: GWI_ADMIN_API_KEY
+        generateValue: true
+      - key: GWI_DATABASE_URL
+        fromDatabase:
+          name: guwenguanzhi-db
+          property: connectionString
+
+databases:
+  - name: guwenguanzhi-db
+    region: singapore
+    plan: free
+    databaseName: guwenguanzhi
+    user: guwenguanzhi
