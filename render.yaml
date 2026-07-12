@@ -23,26 +23,6 @@ services:
           name: guwenguanzhi-db
           property: connectionString
 
-  - type: cron
-    name: guwenguanzhi-market-brief
-    runtime: python
-    region: singapore
-    plan: starter
-    schedule: "5 0 * * 1-5"
-    buildCommand: pip install .
-    startCommand: gwi collect-market-brief
-    envVars:
-      - key: GWI_ENVIRONMENT
-        value: production
-      - key: GWI_DATA_PROVIDER
-        value: official
-      - key: GWI_TRADING_ENABLED
-        value: "false"
-      - key: GWI_DATABASE_URL
-        fromDatabase:
-          name: guwenguanzhi-db
-          property: connectionString
-
 databases:
   - name: guwenguanzhi-db
     region: singapore
